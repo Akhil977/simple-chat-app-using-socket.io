@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket=io()
+    </script>
+    <title>Document</title>
+</head>
+<body>
+    <h1>chat</h1>
+    <ul id="message"></ul>
+    <form id="from">
+        <input id="input" autocomplete="off"/>
+        <button>send</button>
+
+    </form>
+    <script>
+        const message=document.getElementById('message')
+        const form=document.getElementById('form')
+        const input=document.getElementById('input')
+        const scoket=io()
+        from.addEventListener('submit',function(e){
+            e.preventDefault();
+            if(input.value){
+                socket.emit('chat message',input.value);
+                input.value="";
+
+            }
+        })
+        scoket.on('chat message',function(msg){
+            const item=document.createElement('li');
+            item.textContent=msg;
+            message.appendChild(item)
+            
+        })
+    </script>
+    
+    
+   
+    
+</body>
+</html>
